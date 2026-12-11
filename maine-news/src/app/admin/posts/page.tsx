@@ -2,7 +2,7 @@ import React from 'react';
 import { db } from '@/db';
 import { posts } from '@/db/schema';
 import { desc } from 'drizzle-orm';
-import { Plus, Newspaper, Calendar, User, Search, Filter, ExternalLink, Pin } from 'lucide-react';
+import { Plus, Newspaper, Calendar, User, ExternalLink, Pin } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import PostActions from '@/components/admin/PostActions';
@@ -41,25 +41,6 @@ export default async function PostsListPage() {
                     <Plus size={20} />
                     Create New Post
                 </Link>
-            </div>
-
-            {/* Filters and search placeholder */}
-            <div className="flex gap-4 items-center justify-between bg-card p-4 rounded-2xl border-all">
-                <div className="relative flex-1" style={{ maxWidth: '400px' }}>
-                    <Search size={18} className="absolute" style={{ left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#444' }} />
-                    <input
-                        type="text"
-                        placeholder="Search posts..."
-                        className="w-full bg-muted border-all rounded-xl py-2.5 text-sm"
-                        style={{ paddingLeft: '3rem', paddingRight: '1rem', outline: 'none', color: 'white' }}
-                    />
-                </div>
-                <div className="flex gap-2">
-                    <button className="flex items-center justify-center gap-2 px-4 py-2.5 bg-dim text-sm font-medium text-dim hover-white rounded-xl border-all">
-                        <Filter size={16} />
-                        Filter
-                    </button>
-                </div>
             </div>
 
             {/* Posts List */}

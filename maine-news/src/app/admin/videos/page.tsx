@@ -2,8 +2,7 @@ import React from 'react';
 import { db } from '@/db';
 import { videos } from '@/db/schema';
 import { desc } from 'drizzle-orm';
-import { Plus, Video, Calendar, Search, Play, Trash2, Edit2 } from 'lucide-react';
-import Link from 'next/link';
+import { Plus, Video, Calendar, Play, Trash2, Edit2 } from 'lucide-react';
 import Image from 'next/image';
 
 export const dynamic = 'force-dynamic';
@@ -31,25 +30,13 @@ export default async function VideosListPage() {
                 </button>
             </div>
 
-            {/* Filters placeholder */}
-            <div className="flex gap-4 items-center justify-between bg-card p-4 rounded-2xl border-all">
-                <div className="relative flex-1" style={{ maxWidth: '400px' }}>
-                    <Search size={18} className="absolute" style={{ left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#444' }} />
-                    <input
-                        type="text"
-                        placeholder="Search videos..."
-                        className="w-full bg-muted border-all rounded-xl py-2.5 text-sm"
-                        style={{ paddingLeft: '3rem', paddingRight: '1rem', outline: 'none', color: 'white' }}
-                    />
-                </div>
-            </div>
-
             {/* Videos List */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {allVideos.length > 0 ? (
                     allVideos.map((video) => (
                         <div
                             key={video.id}
+                            id={`video-${video.id}`}
                             className="bg-card border-all hover-accent-border rounded-2xl overflow-hidden flex flex-col transition-all group"
                         >
                             <div className="aspect-video relative bg-dim">

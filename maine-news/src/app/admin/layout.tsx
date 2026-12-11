@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { LayoutDashboard, Newspaper, ScrollText, Video, Users, Home, Ticket, Clock } from 'lucide-react';
 import { auth } from '@/auth';
 import SignOutButton from '@/components/admin/SignOutButton';
+import AdminGlobalSearch from '@/components/admin/AdminGlobalSearch';
 import Image from 'next/image';
 import { Providers } from '@/components/Providers';
 import { Oswald, Inter } from "next/font/google";
@@ -86,6 +87,7 @@ export default async function AdminLayout({
                         background: 'linear-gradient(to bottom, #0a0a0a, #050505)',
                         minHeight: '100vh'
                     }}>
+                        {session && <AdminGlobalSearch />}
                         {children}
                     </main>
                 </div>
