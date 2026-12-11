@@ -2,6 +2,7 @@ import { and, eq, ne } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { posts } from '@/db/schema';
+import { normalizeEditorialInlineMediaUrls } from '@/lib/mediaUrls';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +36,10 @@ export async function GET(
             return NextResponse.json({ error: 'Post not found' }, { status: 404 });
         }
 
-        return NextResponse.json(post);
+        return NextResponse.json({
+            ...post,
+            content: normalizeEditorialInlineMediaUrls(post.content),
+        });
     } catch (error) {
         console.error('Failed to fetch post:', error);
         return NextResponse.json({ error: 'Failed to fetch post' }, { status: 500 });

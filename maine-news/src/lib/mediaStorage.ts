@@ -17,8 +17,8 @@ export function getMediaRoot() {
     return process.env.MEDIA_ROOT || path.join(process.cwd(), 'public', 'media');
 }
 
-function getMediaUrl() {
-    const mediaUrl = process.env.MEDIA_URL || '/media/';
+function getMediaUrl(override?: string) {
+    const mediaUrl = override || process.env.MEDIA_URL || '/media/';
     return mediaUrl.endsWith('/') ? mediaUrl : `${mediaUrl}/`;
 }
 
@@ -44,7 +44,13 @@ function getExtension(_fileName: string, contentType: string) {
     return contentTypeExtensions[normalizedContentType] || '.bin';
 }
 
-export async function uploadToLocalMedia(file: Buffer, fileName: string, contentType: string, folder = 'submissions') {
+export async function uploadToLocalMedia(
+    file: Buffer,
+    fileName: string,
+    contentType: string,
+    folder = 'submissions',
+    mediaUrl?: string,
+) {
     const safeFolder = sanitizeFolder(folder);
     const extension = getExtension(fileName, contentType);
     const storedName = `${Date.now()}-${randomUUID()}${extension}`;
@@ -54,5 +60,5 @@ export async function uploadToLocalMedia(file: Buffer, fileName: string, content
     await mkdir(destinationDir, { recursive: true });
     await writeFile(path.join(destinationDir, storedName), file);
 
-    return `${getMediaUrl()}${safeFolder}/${storedName}`;
+    return `${getMediaUrl(mediaUrl)}${safeFolder}/${storedName}`;
 }

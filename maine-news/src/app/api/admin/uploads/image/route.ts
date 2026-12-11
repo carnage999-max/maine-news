@@ -28,7 +28,15 @@ export async function POST(request: Request) {
         }
 
         const buffer = Buffer.from(await imageFile.arrayBuffer());
-        const url = await uploadToLocalMedia(buffer, imageFile.name, imageFile.type, 'editorial-inline');
+        // Inline images go through the Next app so reads use the same MEDIA_ROOT
+        // as writes, even when Nginx serves /media from a separate host directory.
+        const url = await uploadToLocalMedia(
+            buffer,
+            imageFile.name,
+            imageFile.type,
+            'editorial-inline',
+            '/media-files/',
+        );
 
         return NextResponse.json({ url });
     } catch (error) {
