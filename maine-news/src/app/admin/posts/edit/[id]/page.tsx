@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { CalendarClock, ChevronLeft, Send, Settings, Globe, Loader2 } from 'lucide-react';
+import { CalendarClock, ChevronLeft, Send, Settings, Globe, Loader2, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
@@ -18,6 +18,7 @@ export default function EditPostPage() {
     const params = useParams();
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
+    const [deleting, setDeleting] = useState(false);
     const [previewImage, setPreviewImage] = useState<string | null>(null);
 
     const [formData, setFormData] = useState({
@@ -103,6 +104,30 @@ export default function EditPostPage() {
         }
     };
 
+    const handleDelete = async () => {
+        const confirmed = window.confirm(`Delete “${formData.title || 'this post'}”? This cannot be undone.`);
+        if (!confirmed) return;
+
+        setDeleting(true);
+        try {
+            const response = await fetch(`/api/admin/posts/${params.id}`, {
+                method: 'DELETE',
+            });
+
+            if (!response.ok) {
+                const result = await response.json().catch(() => null);
+                throw new Error(result?.error || 'Failed to delete post');
+            }
+
+            router.push('/admin/posts');
+            router.refresh();
+        } catch (error) {
+            console.error('Delete failed:', error);
+            alert(error instanceof Error ? error.message : 'An unexpected error occurred');
+            setDeleting(false);
+        }
+    };
+
     if (loading) {
         return (
             <div className="flex flex-col items-center justify-center py-40 space-y-4">
@@ -131,8 +156,21 @@ export default function EditPostPage() {
 
                 <div className="flex gap-3">
                     <button
+                        type="button"
+                        onClick={handleDelete}
+                        disabled={saving || deleting}
+                        className="btn-danger"
+                    >
+                        {deleting ? (
+                            <Loader2 size={18} className="animate-spin" />
+                        ) : (
+                            <Trash2 size={18} />
+                        )}
+                        {deleting ? 'Deleting...' : 'Delete Post'}
+                    </button>
+                    <button
                         onClick={handleSubmit}
-                        disabled={saving}
+                        disabled={saving || deleting}
                         className="btn-primary"
                         style={{ padding: '0.875rem 2rem', fontSize: '0.95rem' }}
                     >
